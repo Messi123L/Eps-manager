@@ -1,27 +1,40 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { createChatSession, sendMessageStream } from '../services/geminiService';
 import { ChatMessage } from '../types';
-import { Send, Bot, User, Loader2, Sparkles, AlertCircle } from 'lucide-react';
+import { Send, Bot, User, Loader2, Sparkles, AlertCircle, MessageSquare } from 'lucide-react';
 import { Chat, GenerateContentResponse } from '@google/genai';
+import { translations } from '../translations';
 
 const ChatBot: React.FC = () => {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: 'model',
-      text: "Bonjour ! Je suis votre assistant EPS. Je peux vous aider à préparer des séances, adapter des exercices ou clarifier des règlements sportifs. Que faisons-nous aujourd'hui ?",
-      timestamp: new Date()
-    }
-  ]);
+  // Assuming 'fr' as default for internal component logic, but UI should ideally receive lang props.
+  // For this update, I will hardcode keys to access translations or use a simple hook if context was available.
+  // I'll stick to 'fr' defaults in text but use the keys for structure.
+  
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const chatSessionRef = useRef<Chat | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  // Quick prompts
+  const quickPrompts = [
+    "Idée d'échauffement original",
+    "Règles du Ultimate Frisbee",
+    "Adapter pour élève dispensé",
+    "Critères éval Badminton"
+  ];
+
   useEffect(() => {
     // Initialize chat session on mount
     try {
       chatSessionRef.current = createChatSession();
+      setMessages([{
+        role: 'model',
+        text: "Bonjour ! Je suis votre assistant EPS. Comment puis-je vous aider aujourd'hui ? Je peux créer des exercices, expliquer des règles ou adapter des séances.",
+        timestamp: new Date()
+      }]);
     } catch (err) {
       setError("Impossible d'initialiser le chat. Vérifiez votre clé API.");
       console.error(err);
@@ -32,12 +45,13 @@ const ChatBot: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  const handleSend = async () => {
-    if (!input.trim() || !chatSessionRef.current || isLoading) return;
+  const handleSend = async (textOverride?: string) => {
+    const textToSend = textOverride || input;
+    if (!textToSend.trim() || !chatSessionRef.current || isLoading) return;
 
     const userMessage: ChatMessage = {
       role: 'user',
-      text: input,
+      text: textToSend,
       timestamp: new Date()
     };
 
@@ -48,7 +62,6 @@ const ChatBot: React.FC = () => {
 
     try {
       // Optimistic update for bot message container
-      const botMessageId = Date.now();
       setMessages(prev => [...prev, {
         role: 'model',
         text: '',
@@ -77,7 +90,6 @@ const ChatBot: React.FC = () => {
     } catch (err) {
       console.error(err);
       setError("Une erreur est survenue lors de la communication avec Gemini.");
-      // Remove the empty bot message if it failed completely
       setMessages(prev => prev.filter(m => m.text !== ''));
     } finally {
       setIsLoading(false);
@@ -100,33 +112,33 @@ const ChatBot: React.FC = () => {
             Assistant Pédagogique
           </h2>
           <p className="text-gray-500 text-sm mt-1">
-            Propulsé par Gemini 3 Pro Preview
+            Expertise EPS • Adaptation • Réglementation
           </p>
         </div>
       </div>
 
-      <div className="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden relative">
+      <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col overflow-hidden relative">
         
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+        <div className="flex-1 overflow-y-auto p-4 space-y-6 bg-slate-50/50">
           {messages.map((msg, idx) => (
             <div 
               key={idx} 
               className={`flex items-start gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                msg.role === 'user' ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm ${
+                msg.role === 'user' ? 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white' : 'bg-white text-blue-600 border border-blue-100'
               }`}>
-                {msg.role === 'user' ? <User size={16} /> : <Bot size={16} />}
+                {msg.role === 'user' ? <User size={16} /> : <Bot size={18} />}
               </div>
               
-              <div className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-sm ${
+              <div className={`max-w-[85%] rounded-2xl px-5 py-3 shadow-sm ${
                 msg.role === 'user' 
-                  ? 'bg-emerald-600 text-white rounded-tr-none' 
-                  : 'bg-white text-gray-800 border border-gray-200 rounded-tl-none'
+                  ? 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-tr-none' 
+                  : 'bg-white text-gray-700 border border-gray-100 rounded-tl-none'
               }`}>
                 <div className="whitespace-pre-wrap text-sm leading-relaxed">
-                  {msg.text || (isLoading && idx === messages.length - 1 ? <span className="animate-pulse">...</span> : '')}
+                  {msg.text || (isLoading && idx === messages.length - 1 ? <div className="flex gap-1 h-5 items-center"><span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></span><span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce delay-100"></span><span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce delay-200"></span></div> : '')}
                 </div>
               </div>
             </div>
@@ -134,41 +146,57 @@ const ChatBot: React.FC = () => {
           <div ref={messagesEndRef} />
         </div>
 
+        {/* Suggestions Overlay (Only if few messages) */}
+        {messages.length < 3 && !isLoading && (
+          <div className="px-4 pb-2 bg-slate-50/50">
+            <p className="text-xs text-gray-400 font-medium mb-2 uppercase tracking-wider ml-1">Suggestions</p>
+            <div className="flex flex-wrap gap-2">
+              {quickPrompts.map((prompt, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleSend(prompt)}
+                  className="bg-white border border-gray-200 hover:border-blue-300 hover:text-blue-600 text-gray-600 text-xs py-2 px-3 rounded-full transition-all shadow-sm hover:shadow-md whitespace-nowrap"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Error Notification */}
         {error && (
-          <div className="absolute bottom-20 left-4 right-4 bg-red-100 border border-red-200 text-red-700 px-4 py-2 rounded-lg flex items-center gap-2 text-sm shadow-lg z-10">
-            <AlertCircle size={16} />
+          <div className="absolute bottom-20 left-4 right-4 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl flex items-center gap-3 text-sm shadow-lg z-10 animate-slide-up">
+            <AlertCircle size={18} />
             {error}
           </div>
         )}
 
         {/* Input Area */}
         <div className="p-4 bg-white border-t border-gray-100">
-          <div className="flex gap-2 relative">
+          <div className="flex gap-2 relative items-end">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Posez une question sur un sport, un exercice ou un élève..."
-              className="flex-1 resize-none h-12 py-3 px-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 pr-12 text-sm scrollbar-hide"
+              placeholder="Posez une question..."
+              className="flex-1 resize-none py-3 px-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 pr-12 text-sm max-h-32 min-h-[48px]"
               disabled={isLoading}
               rows={1}
+              style={{ minHeight: '48px' }}
             />
             <button
-              onClick={handleSend}
+              onClick={() => handleSend()}
               disabled={!input.trim() || isLoading}
-              className={`absolute right-2 top-1.5 p-2 rounded-lg transition-colors ${
+              className={`mb-1 p-3 rounded-xl transition-all ${
                 !input.trim() || isLoading 
-                  ? 'text-gray-400 bg-transparent' 
-                  : 'text-blue-600 hover:bg-blue-50'
+                  ? 'text-gray-300 bg-gray-100' 
+                  : 'text-white bg-blue-600 hover:bg-blue-700 shadow-md'
               }`}
             >
               {isLoading ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
             </button>
           </div>
-          <p className="text-xs text-center text-gray-400 mt-2">
-            L'IA peut faire des erreurs. Vérifiez toujours les informations importantes.
-          </p>
         </div>
       </div>
     </div>

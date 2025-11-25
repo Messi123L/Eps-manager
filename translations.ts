@@ -1,10 +1,11 @@
+
 import { ViewState } from './types';
 
 export const translations = {
   fr: {
     [ViewState.DASHBOARD]: 'Tableau de Bord',
     [ViewState.CLASSES]: 'Mes Classes',
-    [ViewState.LESSON_PLANNER]: 'Planificateur IA',
+    [ViewState.LESSON_PLANNER]: 'Planificateur & Bibliothèque',
     [ViewState.IMAGE_EDITOR]: 'Studio Photo IA',
     [ViewState.AI_CHAT]: 'Assistant IA',
     [ViewState.PROFILE]: 'Mon Profil',
@@ -20,6 +21,12 @@ export const translations = {
     btnGenerateLesson: 'Générer une séance',
     btnEvaluate: 'Évaluer les élèves',
     location: 'Lieu',
+    weatherTitle: 'Conditions Sportives',
+    weatherOutdoor: 'Extérieur',
+    weatherIndoor: 'Gymnase',
+    weatherGood: 'Idéal pour le sport',
+    weatherRain: 'Risque de pluie, privilégier l\'intérieur',
+    nextClass: 'Prochain Cours',
     
     // Class Manager
     classManagement: 'Gestion des Classes',
@@ -109,26 +116,41 @@ export const translations = {
     save: 'Enregistrer',
     create: 'Créer',
     update: 'Mettre à jour',
+    delete: 'Supprimer',
     
     // Lesson Planner
-    lpTitle: 'Configuration de la séance',
+    lpTitle: 'Générateur de Séance',
+    lpLibrary: 'Ma Bibliothèque',
+    lpNew: 'Nouveau',
     lpSport: 'Activité Sportive',
     lpLevel: 'Niveau de classe',
     lpDuration: 'Durée',
     lpObjective: 'Objectif Pédagogique',
     lpObjectivePlaceholder: 'Ex: Améliorer la passe à dix...',
     lpBtnGenerate: 'Générer la séance',
+    lpBtnSave: 'Sauvegarder dans la bibliothèque',
     lpNoPlan: 'Aucune séance générée',
+    lpNoSaved: 'Aucune séance sauvegardée.',
     lpWarmup: 'Échauffement',
     lpMain: 'Corps de séance',
     lpCooldown: 'Retour au calme',
+    lpSavedSuccess: 'Séance sauvegardée !',
+
+    // Chat
+    chatTitle: 'Assistant Pédagogique',
+    chatSubtitle: 'Votre expert EPS disponible 24/7',
+    chatPlaceholder: 'Posez une question sur un sport, un exercice...',
+    chatPrompt1: 'Idée d\'échauffement original',
+    chatPrompt2: 'Critères éval Badminton',
+    chatPrompt3: 'Adapter pour élève dispensé',
+    chatPrompt4: 'Règles Ultimate Frisbee',
     
     langToggle: 'العربية',
   },
   ar: {
     [ViewState.DASHBOARD]: 'لوحة القيادة',
     [ViewState.CLASSES]: 'فصولي',
-    [ViewState.LESSON_PLANNER]: 'مخطط الدروس (AI)',
+    [ViewState.LESSON_PLANNER]: 'مخطط ومكتبة الدروس',
     [ViewState.IMAGE_EDITOR]: 'ستوديو الصور (AI)',
     [ViewState.AI_CHAT]: 'المساعد الذكي',
     [ViewState.PROFILE]: 'ملفي الشخصي',
@@ -144,6 +166,12 @@ export const translations = {
     btnGenerateLesson: 'إنشاء درس',
     btnEvaluate: 'تقييم الطلاب',
     location: 'الموقع',
+    weatherTitle: 'الظروف الجوية',
+    weatherOutdoor: 'خارجي',
+    weatherIndoor: 'قاعة رياضية',
+    weatherGood: 'مثالي للرياضة',
+    weatherRain: 'احتمال مطر، يفضل القاعة',
+    nextClass: 'الدرس القادم',
     
     // Class Manager
     classManagement: 'إدارة الفصول',
@@ -233,19 +261,34 @@ export const translations = {
     save: 'حفظ',
     create: 'إنشاء',
     update: 'تحديث',
+    delete: 'حذف',
 
     // Lesson Planner
-    lpTitle: 'إعداد الدرس',
+    lpTitle: 'مولد الدروس',
+    lpLibrary: 'مكتبتي',
+    lpNew: 'جديد',
     lpSport: 'النشاط الرياضي',
     lpLevel: 'المستوى الدراسي',
     lpDuration: 'المدة',
     lpObjective: 'الهدف التربوي',
     lpObjectivePlaceholder: 'مثال: تحسين التمرير...',
     lpBtnGenerate: 'إنشاء الدرس',
+    lpBtnSave: 'حفظ في المكتبة',
     lpNoPlan: 'لم يتم إنشاء أي درس',
+    lpNoSaved: 'لا توجد دروس محفوظة',
     lpWarmup: 'الإحماء',
     lpMain: 'نشاط رئيسي',
     lpCooldown: 'التهدئة',
+    lpSavedSuccess: 'تم حفظ الدرس!',
+
+    // Chat
+    chatTitle: 'المساعد التربوي',
+    chatSubtitle: 'خبير الرياضة متاح 24/7',
+    chatPlaceholder: 'اطرح سؤالاً حول رياضة أو تمرين...',
+    chatPrompt1: 'فكرة إحماء أصلية',
+    chatPrompt2: 'معايير تقييم الريشة',
+    chatPrompt3: 'تكييف لطالب معفى',
+    chatPrompt4: 'قوانين الفريسبي',
 
     langToggle: 'Français',
   }

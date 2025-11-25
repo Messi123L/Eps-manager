@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 export type Language = 'fr' | 'ar';
@@ -55,6 +56,8 @@ export interface LessonSegment {
 }
 
 export interface LessonPlan {
+  id?: string; // Added for saved plans
+  createdAt?: string; // Added for history
   topic: string;
   level: string;
   objective: string;
